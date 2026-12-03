@@ -1,0 +1,14 @@
+{
+  "name": "radar-visualization",
+  "version": "1.0.0",
+  "description": "Лабораторна робота №2: візуалізація вимірювань радара в полярних координатах",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/radar.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

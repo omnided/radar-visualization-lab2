@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Радар — візуалізація вимірювань</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Радар <span class="muted">· візуалізація вимірювань</span></h1>
+    <div class="connection">
+      <span id="statusDot" class="dot dot--off" aria-hidden="true"></span>
+      <span id="statusText">Немає з'єднання</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="scope" aria-label="Полярна діаграма цілей">
+      <canvas id="radar" aria-label="Цілі в полярних координатах: кут — азимут, радіус — відстань у км"></canvas>
+      <div id="powerLegend" class="legend" hidden>
+        <span>Потужність (log)</span>
+        <div class="legend__bar"></div>
+        <div class="legend__ticks"><span>0.1</span><span>1</span><span>10</span><span>100</span><span>10³</span><span>10⁴</span></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <section class="card">
+        <h2>З'єднання</h2>
+        <form id="wsForm" class="row">
+          <input id="wsUrl" type="text" value="ws://localhost:21700" spellcheck="false" aria-label="Адреса WebSocket">
+          <button type="submit">Підключити</button>
+        </form>
+        <dl class="stats">
+          <div><dt>Повідомлень/с</dt><dd id="statRate">—</dd></div>
+          <div><dt>Очікується/с</dt><dd id="statExpected">—</dd></div>
+          <div><dt>Кут сканування</dt><dd id="statAngle">—</dd></div>
+          <div><dt>Оберт</dt><dd id="statRotation">—</dd></div>
+          <div><dt>Точок на екрані</dt><dd id="statEchoes">0</dd></div>
+          <div><dt>Остання ціль</dt><dd id="statLast">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Параметри радара <span class="muted">(API /config)</span></h2>
+        <form id="configForm" class="config" novalidate>
+          <label>Вимірювань за оберт
+            <input name="measurementsPerRotation" type="number" min="1" max="360" step="1">
+            <small>1–360, ціле</small>
+          </label>
+          <label>Швидкість обертання, об/хв
+            <input name="rotationSpeed" type="number" min="0.1" max="60" step="0.1">
+            <small>0.1–60</small>
+          </label>
+          <label>Кількість цілей
+            <input name="numberOfTargets" type="number" min="1" max="50" step="1">
+            <small>1–50, ціле</small>
+          </label>
+          <label>Швидкість цілей, км/год
+            <input name="targetSpeed" type="number" min="0" max="20000" step="100">
+            <small>0–20 000</small>
+          </label>
+          <div class="row">
+            <button type="submit">Застосувати</button>
+            <button type="button" id="reloadConfig" class="secondary">Оновити з сервера</button>
+          </div>
+          <p id="configMessage" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Відображення</h2>
+        <label class="slider">Затухання за <strong id="fadeValue">3</strong> оберти
+          <input id="fadeRotations" type="range" min="1" max="10" step="1" value="3">
+        </label>
+        <label class="check">
+          <input id="colorByPower" type="checkbox" checked>
+          Колір точки за потужністю сигналу
+        </label>
+        <button type="button" id="clearEchoes" class="secondary">Очистити екран</button>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
